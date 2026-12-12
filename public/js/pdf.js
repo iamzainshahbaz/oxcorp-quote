@@ -180,7 +180,7 @@ function buildDocDefinition(state, settings, R) {
   ];
   if (R.discount) {
     rows.push(totalRow('SUB TOTAL', `${fmt(R.sellTotal)}/-`));
-    rows.push(totalRow('DISCOUNT', `- ${fmt(R.discount)}/-`));
+    rows.push(totalRow(R.discountLabel, `- ${fmt(R.discount)}/-`));
   }
   rows.push(totalRow('TOTAL AMOUNT (EXCLUSIVE OF ALL TAXES)', `${fmt(R.net)}/-`, { dark: true }));
   rows.push([
@@ -313,10 +313,10 @@ function pdfFileName(state, R) {
   return raw.replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim() + '.pdf';
 }
 
-async function makePdf(state, settings, R, action) {
+async function makePdf(state, settings, R, action, win) {
   await loadPdfAssets();
   const doc = pdfMake.createPdf(buildDocDefinition(state, settings, R));
-  if (action === 'open') doc.open();
+  if (action === 'open') doc.open({}, win || null);
   else if (action === 'blob') return new Promise((res) => doc.getBlob(res));
   else doc.download(pdfFileName(state, R));
 }

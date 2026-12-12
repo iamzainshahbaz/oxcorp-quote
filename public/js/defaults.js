@@ -13,12 +13,23 @@ const DEFAULT_SETTINGS = {
     battery: ['Dyness', 'Soluna', 'Sunwoda', 'Pylontech', 'Inverex', 'Itel'],
   },
   mountings: ['Elevated', 'Ground Mounted', 'Rail Mounted'],
+  /* Saved price list (shared). Select an entry in the Inverter / Battery row to fill brand, size, rates, warranty. */
+  catalog: {
+    inverter: [
+      { name: 'Goodwe 12kW Single Phase', brand: 'Goodwe', invKW: 12, phase: 'Single Phase', invKind: '', cost: 540000, sell: 545000,
+        warranty: '5 Year Replacement Warranty as per company' },
+    ],
+    battery: [
+      { name: 'Dyness', brand: 'Dyness', batKWh: '', cost: 230000, sell: 235000,
+        warranty: '5 Year Replacement Warranty as per company' },
+    ],
+  },
   structureTexts: {
     'Elevated':
       'Special Elevated girder fabricated structure pole 4” dia in 2mm (14 gauge), girder base 4”x2.5” jsi, base plate 10”x10” in 6mm, supports 1”x2” (16 gauge) gi nut bolt for solar plate, ss t-z section for plate clamp, with walkway & ladder complete structure coat with red oxide & epoxy color',
     'Ground Mounted':
       'Ground mounted GI based L2 pre-fabricated and lightweight stands having ten (10) years of warranty with aluminum clamps resistant to rust and corrosion. Fitted on envicrete blocks with rawal bolts. Blocks epoxied to the ground with special sticking adhesive',
-    'Rail Mounted': '[EDIT IN SETTINGS] Rail mounted structure description',
+    'Rail Mounted': '', // empty = type the description in each quote
   },
 };
 
@@ -91,6 +102,7 @@ const DEFAULT_PRESET = {
   system: { type: 'Hybrid', mounting: 'Elevated', panelW: 645, panelQty: 26, sizeOverride: '', genFactor: 80 },
   items: DEFAULT_ITEMS,
   discount: 0,
+  discountType: 'amount', // 'amount' (Rs) or 'pct' (% of sell total)
   payments: [
     { desc: 'Signing of Contract', pct: 80 },
     { desc: '1 day after Installation and Commissioning', pct: 20 },

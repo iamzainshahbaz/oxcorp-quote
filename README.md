@@ -104,6 +104,9 @@ Enter your email. Enter the code from your email. The app opens.
 2. **Customer & quotation:** Enter the name and site address. The quotation number is automatic
    (DDMMYY + serial, for example `1212261`). To type your own number, edit the field. To go back, select **Auto**.
 3. **System:** Select Hybrid or On-Grid, the mounting, the panel watts and the number of panels.
+   The **Total capacity** box shows the kW, watts and expected generation.
+   - Mounting: Elevated and Ground Mounted give their fixed description. Rail Mounted (and Other) has no fixed text:
+     type the description in the Structure row for each quote. You can change the mounting in the System card or in the Structure row.
    - Hybrid: the battery is always included.
    - On-Grid: the battery is off. Tick the battery row to include it.
 4. **Components:** Change the brand, rates, quantity, warranty and description.
@@ -111,9 +114,15 @@ Enter your email. Enter the code from your email. The app opens.
    - **Show in PDF:** Price, "Included in …" or Free.
    - The description is automatic. If you type in it, it becomes custom text. **Back to auto** resets it.
    - **+ Add row** adds an extra component.
-5. **Discount & payment:** Enter the discount in Rs. Edit the payment rows. The total must be 100%.
+5. **Discount & payment:** Select **Fixed (Rs)** or **Percent (%)** and enter the discount.
+   The PDF shows "DISCOUNT (5%)" for a percent discount. Edit the payment rows. The total must be 100%.
 6. **Notes:** One note per line. `{validity}` is replaced by the validity days (bold).
-7. **Generate PDF:** Downloads the PDF and saves the quotation in **History**.
+7. **Generate PDF:** Downloads the PDF and saves the quotation in **Price list** (saved inverters and batteries, shared)
+- In the Inverter or Battery row, use **Saved inverters / Saved batteries** to fill brand, size, cost, sell price and warranty.
+- **Save to list** saves the current row to the list (Basis must be **Fixed**).
+- The **Price list** button (top) opens the list. Edit, add or delete entries, then select **Save list**.
+
+**History**.
    **Preview PDF** opens the PDF only. It does not take a quotation number.
 
 **Presets**
@@ -122,12 +131,19 @@ Enter your email. Enter the code from your email. The app opens.
   It does not keep customer data.
 - **Export** downloads all presets and settings as a file (backup). **Import** loads that file.
 
+**Price list** (saved inverters and batteries, shared)
+- In the Inverter or Battery row, use **Saved inverters / Saved batteries** to fill brand, size, cost, sell price and warranty.
+- **Save to list** saves the current row to the list (Basis must be **Fixed**).
+- The **Price list** button (top) opens the list. Edit, add or delete entries, then select **Save list**.
+
 **History**
 - **Open:** opens a quotation with the same number. Edit and generate again (same number).
 - **Copy:** makes a new quotation from an old one with a new number.
 
 **Settings** (shared): company name, WhatsApp number, cover texts, "Prepared by" names,
 brand lists, mounting types and structure descriptions.
+
+**Phone:** The layout changes to one column. Each component is a card. The bar at the bottom shows the total and the **Preview** and **PDF** buttons.
 
 **Summary panel** (right side): net total, cost, profit, margin, Rs/W. This panel is not in the PDF.
 The PDF shows selling prices only.

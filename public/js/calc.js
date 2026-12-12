@@ -46,8 +46,14 @@ function amountInWords(amount) {
   return parts.join(' ') + ' RUPEES ONLY.';
 }
 
+/* Empty size values stay as {token} so the app can warn. Other empty values become ''. */
+const KEEP_IF_EMPTY = ['invKW', 'batKWh', 'panelW'];
 function fillTpl(tpl, vars) {
-  return String(tpl || '').replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined && vars[k] !== '' ? vars[k] : m));
+  return String(tpl || '').replace(/\{(\w+)\}/g, (m, k) => {
+    if (vars[k] === undefined) return m;
+    if (vars[k] === '' && KEEP_IF_EMPTY.includes(k)) return m;
+    return vars[k];
+  });
 }
 
 function itemIncluded(item, state) {
@@ -99,7 +105,10 @@ function compute(state, settings) {
     return { ...it, included, qtyShown: qty, costAmt, sellAmt, profit: sellAmt - costAmt, descAuto, descText, shown };
   });
 
-  const discount = num(state.discount);
+  const dval = num(state.discount);
+  const isPct = state.discountType === 'pct';
+  const discount = isPct ? Math.round((sellTotal * dval) / 100) : dval;
+  const discountLabel = isPct ? `DISCOUNT (${trimNum(dval)}%)` : 'DISCOUNT';
   const net = sellTotal - discount;
   const netProfit = net - costTotal;
   const margin = net > 0 ? (netProfit / net) * 100 : 0;
@@ -128,7 +137,7 @@ function compute(state, settings) {
   return {
     totalW, autoKW, kw, kwLabel, mounting, structureText, invKind, typeLabel,
     title: `${kwLabel}kW ${typeLabel}`,
-    items, costTotal, sellTotal, discount, net, netProfit, profitBeforeDiscount: sellTotal - costTotal,
+    items, costTotal, sellTotal, discount, discountLabel, discountPct: sellTotal ? (discount / sellTotal) * 100 : 0, net, netProfit, profitBeforeDiscount: sellTotal - costTotal,
     margin, perWattSell: totalW ? net / totalW : 0, perWattCost: totalW ? costTotal / totalW : 0,
     payments, pctSum, gen, words: amountInWords(net),
     date, validUntil, dateShort: fmtShort(date), validLong: fmtLong(validUntil),

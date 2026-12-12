@@ -17,6 +17,7 @@
       <span id="storeBadge" class="badge" title="Where presets and quotes are saved">…</span>
       <button class="btn ghost" data-act="newQuote" title="Clear customer data and get a new quotation number">New quote</button>
       <button class="btn ghost" data-act="openHistory">History</button>
+      <button class="btn ghost" data-act="openPriceList" title="Saved inverters and batteries">Price list</button>
       <button class="btn ghost" data-act="openSettings">Settings</button>
     </div>
   </header>
@@ -49,6 +50,14 @@
 
   <dialog id="dlgSettings" class="dlg"></dialog>
   <dialog id="dlgHistory" class="dlg wide"></dialog>
+  <dialog id="dlgPrices" class="dlg wide"></dialog>
+
+  <!-- Phone: fixed bar at the bottom with total and PDF buttons -->
+  <div class="mbar">
+    <div class="mbar-total"><span data-out="mKW"></span><b>Rs <output data-out="mNet"></output></b></div>
+    <button class="btn" data-act="preview">Preview</button>
+    <button class="btn primary" data-act="generate">PDF</button>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="lib/pdfmake.min.js"></script>
