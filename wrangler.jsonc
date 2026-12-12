@@ -1,0 +1,18 @@
+// Cloudflare Worker configuration.
+// Before the first deploy: replace PASTE_KV_NAMESPACE_ID_HERE with the ID of your KV namespace
+// (Storage & databases > Workers KV > your namespace > copy "ID"). See README.md step 4.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oxcorp-quote",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "QUOTE_KV", "id": "PASTE_KV_NAMESPACE_ID_HERE" }
+  ],
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oxcorp Solar · Quotation Generator</title>
+  <link rel="icon" href="img/logo-dark.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="img/logo-dark.png" alt="Oxcorp Solar" class="logo">
+      <span class="app-name">Quotation Generator</span>
+    </div>
+    <div class="top-actions">
+      <span id="storeBadge" class="badge" title="Where presets and quotes are saved">…</span>
+      <button class="btn ghost" data-act="newQuote" title="Clear customer data and get a new quotation number">New quote</button>
+      <button class="btn ghost" data-act="openHistory">History</button>
+      <button class="btn ghost" data-act="openSettings">Settings</button>
+    </div>
+  </header>
+
+  <section class="presetbar">
+    <label for="presetSel">Preset</label>
+    <select id="presetSel"><option value="">— select preset —</option></select>
+    <button class="btn" data-act="presetLoad">Load</button>
+    <button class="btn" data-act="presetSave" title="Overwrite the loaded preset">Save</button>
+    <button class="btn" data-act="presetSaveAs">Save as new…</button>
+    <button class="btn danger-ghost" data-act="presetDelete">Delete</button>
+    <span class="sep"></span>
+    <button class="btn ghost" data-act="presetDefaults" title="Reset system, components, payment and notes to the xlsx defaults">Reset to defaults</button>
+    <button class="btn ghost" data-act="exportAll">Export</button>
+    <label class="btn ghost file-btn">Import<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <span id="presetInfo" class="muted small"></span>
+  </section>
+
+  <main class="layout">
+    <div class="form">
+      <section class="card" id="cardCustomer"></section>
+      <section class="card" id="cardSystem"></section>
+      <section class="card" id="cardItems"></section>
+      <section class="card" id="cardPayment"></section>
+      <section class="card" id="cardNotes"></section>
+    </div>
+
+    <aside class="summary" id="summary"></aside>
+  </main>
+
+  <dialog id="dlgSettings" class="dlg"></dialog>
+  <dialog id="dlgHistory" class="dlg wide"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="lib/pdfmake.min.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
